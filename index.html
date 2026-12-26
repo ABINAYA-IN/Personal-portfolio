@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Portfolio Website</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="home">
+    <header>
+      <a class="logo" href="#home">Abinaya<span>.</span></a>
+      <button id="open" aria-label="Open menu">☰</button>
+      <nav id="menu">
+        <button id="close" aria-label="Close menu">✕</button>
+        <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <div class="hero">
+      <p>Full Stack Developer</p>
+      <h1>Hi, I’m <span>Abinaya</span><br>From Virudhunagar</h1>
+    </div>
+  </div>
+
+  <section id="about" class="about">
+    <img src="user.about-image.jpeg" alt="Abinaya" onerror="this.src='background-image.lap.jpeg'">
+    <div>
+      <h2>About Me</h2>
+      <p>Final-year B.E. Computer Science student interested in full stack web development.</p>
+      <div class="tabs">
+        <button class="on" data-tab="skills">Skills</button>
+        <button data-tab="experience">Experience</button>
+        <button data-tab="education">Education</button>
+      </div>
+      <ul id="skills">
+        <li><span>Frontend</span>HTML, CSS, React.js</li>
+        <li><span>Backend</span>Java, Spring Boot</li>
+        <li><span>Database</span>MySQL</li>
+        <li><span>Also</span>Python (basics)</li>
+      </ul>
+      <ul id="experience" hidden>
+        <li><span>Internship</span>Full Stack Development, Thiranex</li>
+        <li><span>Activities</span>Hackathons and presentations</li>
+      </ul>
+      <ul id="education" hidden>
+        <li><span>B.E. CSE (final year)</span>Adithya Institute of Technology, Coimbatore</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2>My Services</h2>
+    <div class="grid">
+      <article class="service-card"><h3>Web Design</h3><p>Responsive pages using HTML, CSS and React.js.</p></article>
+      <article class="service-card"><h3>Backend Development</h3><p>Server-side features using Java and Spring Boot.</p></article>
+      <article class="service-card"><h3>Database</h3><p>Storing and managing data with MySQL.</p></article>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <h2>My Work</h2>
+    <div class="grid" id="list" aria-live="polite">Loading projects…</div>
+    <div class-"center">
+        <a class=""btn-outline" href="#contact">See more</a>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div>
+      <h2>Contact Me</h2>
+      <p>abinaya.tech06@gmail.com</p>
+      <a class="btn" href="CV-Abinaya.pdf" download>Download CV</a>
+    </div>
+    <form id="form">
+      <input name="name" placeholder="Your name" maxlength="100" required>
+      <input name="email" type="email" placeholder="Your email" maxlength="200" required>
+      <textarea name="message" rows="6" placeholder="Your message" maxlength="2000" required></textarea>
+      <button class="btn" type="submit">Submit</button>
+      <p id="status" role="status"></p>
+    </form>
+  </section>
+  <footer>Copyright © Abinaya</footer>
+  <script src="script.js"></script>
+</body>
+</html>
