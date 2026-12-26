@@ -15,7 +15,7 @@ const backup = [
   },
 ];
 
-// Save your 3 generated project images with these exact names in the same folder
+// Save my 3 generated project images 
 const images = ["work-1.jpeg", "work-2.jpeg", "work-3.jpeg"];
 
 function show(projects) {
@@ -73,21 +73,31 @@ tabs.forEach((tab) => {
 });
 
 // Contact form
+const BACKEND_URL = "https://personal-portfolio-s3a0.onrender.com";
 const form = document.getElementById("form");
+let statusTimer;
+
 form.onsubmit = async (e) => {
   e.preventDefault();
   const status = document.getElementById("status");
-  status.textContent = "Sending…";
+  clearTimeout(statusTimer);
+  status.textContent = "Sending...";
+
   try {
-    const res = await fetch("/api/messages", {
+    const res = await fetch(`${BACKEND_URL}/api/messages`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(Object.fromEntries(new FormData(form))),
     });
+
     if (!res.ok) throw new Error();
     form.reset();
-    status.textContent = "Message sent.";
+    status.textContent = "Message sent successfully.";
   } catch {
-    status.textContent = "Could not reach the backend server. Start your server to send messages.";
+    status.textContent = "Could not reach the backend server. Start your server to send message.";
   }
+
+  statusTimer = setTimeout(() => {
+    status.textContent = "";
+  }, 50000); //5 seconds
 };
