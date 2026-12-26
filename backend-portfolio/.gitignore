@@ -1,0 +1,4 @@
+﻿node_modules/
+.env
+backend-portfolio/node_modules/
+backend-portfolio/.env
