@@ -99,5 +99,5 @@ form.onsubmit = async (e) => {
 
   statusTimer = setTimeout(() => {
     status.textContent = "";
-  }, 50000); //5 seconds
+  }, 5000); //5 seconds
 };
